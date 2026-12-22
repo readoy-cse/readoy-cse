@@ -18,44 +18,35 @@ I love lerning and sharing knowledge, About Programing and Computer Science.
 
 ###
 
-<table width="100%" cellspacing="0" cellpadding="0">
-<tr>
-<td>     
-<img src="https://github-readme-sandy.vercel.app/api?username=readoy-cse&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=tokyonight&locale=en&hide_border=false" 
-     width="100%" 
-     height="100%"
-     style="display:block; margin:0; padding:0;" 
-     alt="stats graph" />
+<!-- All cards below are built by .github/scripts/cards.mjs (GitHub Actions) and saved to the "output" branch.
+     Stats = 480x200, Languages = 304x200: widths 60% / 38% keep them the same height on one line. -->
+<p align="center">
+  <img width="60%" alt="GitHub stats"
+       src="https://raw.githubusercontent.com/readoy-cse/readoy-cse/output/stats.svg" />
+  <img width="38%" alt="Most used languages"
+       src="https://raw.githubusercontent.com/readoy-cse/readoy-cse/output/top-langs.svg" />
+</p>
 
-</td>
-<td width="43%">
+<p align="center">
+  <img width="98%" alt="GitHub streak"
+       src="https://raw.githubusercontent.com/readoy-cse/readoy-cse/output/streak.svg" />
+</p>
 
-<img src="https://github-readme-sandy.vercel.app/api/top-langs?username=readoy-cse&locale=en&hide_title=false&layout=compact&langs_count=6&theme=tokyonight&hide_border=false" 
-     width="100%" 
-     height="100%"
-     style="display:block; margin:0; padding:0;" 
-     alt="languages graph" />
+<p align="center">
+  <img width="98%" alt="Sakib's Activity Graph"
+       src="https://raw.githubusercontent.com/readoy-cse/readoy-cse/output/activity-graph.svg" />
+</p>
 
-</td>
-</tr>
-</table>
-
-###
-
-<br clear="both">
-
-<a href="https://github.com/ashutosh00710/github-readme-activity-graph">
-  <img width="98%" align="center" alt="Sakib's Activity Graph"
-       src="https://github-readme-activity-graph.vercel.app/graph?username=readoy-cse&bg_color=1F222E&color=F8D866&line=F85D7F&point=FFFFFF&hide_border=true" />
-</a>
-
-<br clear="both">
-<img width="100%" alt="Sakib's Activity" src="https://raw.githubusercontent.com/readoy-cse/readoy-cse/output/snake.svg" alt="Snake animation" />
+<p align="center">
+  <img width="100%" alt="Snake animation"
+       src="https://raw.githubusercontent.com/readoy-cse/readoy-cse/output/snake.svg" />
+</p>
 
 
 ## 🛠️ Tools I'm Worked with  
 
-[![Skills](https://go-skill-icons.vercel.app/api/icons?i=c,cs,cpp,python,java,js,ts,linux,ubuntu,debian,centos,powershell,docker,kubernetes,jenkins,githubactions,gitlab,git,github,nginx,ansible,terraform,prometheus,grafana,aws,azure,proxmox,virtualbox,express,mongodb,mysql,firebase,prisma,postman,nodejs,react,next,tailwind,html,css,figma,ai,ps,arduino,vscode,n8n,windows,vim,nano)](https://skillicons.dev)
+<!-- To add/remove a skill: edit the SKILLS list in .github/scripts/cards.mjs (icon files are in assets/icons/) -->
+<img alt="Skills" src="https://raw.githubusercontent.com/readoy-cse/readoy-cse/output/skills.svg" />
 
 
 <!-- [![Languages](https://skillicons.dev/icons?i=python,java,js,ts,c,cs)](https://skillicons.dev)
@@ -74,8 +65,8 @@ I love lerning and sharing knowledge, About Programing and Computer Science.
 
 [![Facebook Badge](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/sakibtalukqder)
 [![Instagram Badge](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/sakibtalukqder)
-[![Telegram Badge](https://img.shields.io/static/v1?message=Telegram&logo=telegram&label=&color=2CA5E0&logoColor=white&labelColor=&style=for-the-badge)](t.me/+8801799232910)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/<+8801799232910>)
+[![Telegram Badge](https://img.shields.io/static/v1?message=Telegram&logo=telegram&label=&color=2CA5E0&logoColor=white&labelColor=&style=for-the-badge)](https://t.me/+8801799232910)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/8801799232910)
 [![Mail Badge](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sakibtalukqder07@gmail.com)
 
 ###
