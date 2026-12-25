@@ -6,7 +6,7 @@
 //   top-langs.svg       most used languages card
 //   streak.svg          contribution streak card
 //   activity-graph.svg  last 31 days contribution line graph
-//   skills.svg          skill icons, built from assets/icons/*.svg
+//   skills.svg          skills by category with levels (icons from assets/icons/*.svg)
 //
 // Env:
 //   GITHUB_TOKEN  token for the GitHub GraphQL API (not needed with MOCK=1)
@@ -22,17 +22,52 @@ const OUT_DIR = process.env.OUT_DIR || "dist";
 const ICON_DIR = "assets/icons";
 
 // ---------------------------------------------------------------- settings --
-// Skill icons, in display order. Each name = a file in assets/icons/<name>.svg
+// Skills card: categories in display order. Each skill = [name, level (0-10), icon].
+// icon = a file in assets/icons/<icon>.svg; leave it out to show a letter badge instead.
 const SKILLS = [
-  "c", "cs", "cpp", "python", "java", "js", "ts",
-  "linux", "ubuntu", "debian", "centos", "powershell",
-  "docker", "kubernetes", "jenkins", "githubactions", "gitlab", "git", "github",
-  "nginx", "ansible", "terraform", "prometheus", "grafana", "aws", "azure", "proxmox", "virtualbox",
-  "express", "mongodb", "mysql", "firebase", "prisma", "postman", "nodejs",
-  "react", "next", "tailwind", "html", "css",
-  "figma", "ai", "ps", "arduino", "vscode", "n8n", "windows", "vim", "nano",
+  ["DevOps & CI/CD", [
+    ["Docker", 9, "docker"], ["Kubernetes", 8.5, "kubernetes"], ["ArgoCD", 8, "argocd"],
+    ["GitHub Actions", 8.5, "githubactions"], ["GitLab CI/CD", 8, "gitlab"], ["Jenkins", 8, "jenkins"],
+    ["Ansible", 8, "ansible"], ["Terraform", 7.5, "terraform"], ["GitHub", 8.5, "github"],
+  ]],
+  ["Cloud & Infrastructure", [
+    ["AWS", 7.5, "aws"], ["Microsoft Azure", 6.5, "azure"], ["Linux Servers", 9, "linux"],
+    ["Virtualization", 7.5, "virtualbox"], ["VMware", 7.5, "vmware"], ["Proxmox", 7, "proxmox"],
+    ["OpenStack", 6.5, "openstack"], ["Hyper-V", 7, "windows"],
+  ]],
+  ["Monitoring & Observability", [
+    ["Prometheus", 8, "prometheus"], ["Telegraf", 7.5, "telegraf"], ["Grafana", 8, "grafana"],
+    ["LibreNMS", 8, "librenms"], ["Zabbix", 7.5, "zabbix"], ["Logs & Metrics", 8, "logs"], ["Uptime Monitoring", 7.5, "uptime"],
+  ]],
+  ["Networking & Security", [
+    ["TCP/IP & Subnetting", 8.5, "network"], ["VLAN / NAT / DHCP", 8.5, "vlan"], ["VPN & VoIP", 8, "vpn"],
+    ["Load Balancing", 7.5, "nginx"], ["Firewall Hardening", 8, "firewall"], ["Cisco", 8, "cisco"],
+    ["MikroTik", 8, "mikrotik"], ["SSL/TLS", 7.5, "openssl"], ["SELinux", 7.5, "selinux"],
+  ]],
+  ["Linux & Operating Systems", [
+    ["Ubuntu", 9, "ubuntu"], ["CentOS", 8, "centos"], ["Debian", 8, "debian"],
+    ["Windows", 10, "windows"], ["Bash Scripting", 8.5, "bash"], ["System Administration", 8.5, "linux"],
+    ["Android", 10, "androidstudio"], ["Chrome OS", 9, "chromeos"],
+  ]],
+  ["Automation & Scripting", [
+    ["Python", 8.8, "python"], ["JavaScript", 9, "js"], ["Bash", 8.5, "bash"],
+    ["Node.js", 8, "nodejs"], ["Express.js", 9, "express"], ["REST APIs", 8.5, "api"],
+    ["Postman", 6, "postman"], ["ES6", 8, "js"],
+  ]],
+  ["AI & Productivity Tools", [
+    ["Claude", 9, "claude"], ["Claude Code", 9, "claudecode"], ["MCP", 8, "mcp"], ["Codex", 8, "codex"], ["ChatGPT", 9, "chatgpt"],
+    ["Gemini", 8, "gemini"], ["NotebookLM", 8, "notebooklm"], ["Notion", 8.5, "notion"], ["n8n AI Automations", 7.5, "n8n"],
+  ]],
+  ["Databases & Storage", [
+    ["MongoDB", 8, "mongodb"], ["MySQL", 8, "mysql"], ["PostgreSQL", 8, "postgres"],
+    ["Redis", 6.5, "redis"], ["Firebase", 6, "firebase"],
+  ]],
+  ["Development & Tools", [
+    ["React", 9, "react"], ["Next.js", 8.5, "next"], ["HTML", 10, "html"], ["CSS", 10, "css"],
+    ["Tailwind", 9.5, "tailwind"], ["Bootstrap", 7, "bootstrap"], ["VS Code", 9, "vscode"],
+  ]],
 ];
-const SKILLS_PER_LINE = 13;
+const SKILL_COLS = 3; // category boxes per row
 const LANGS_COUNT = 8;
 const HIDE_LANGS = []; // e.g. ["HTML", "CSS"]
 
@@ -354,27 +389,67 @@ ${dots}
 <text transform="translate(26 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle" font-size="14" font-weight="600" fill="${T.text}">Contributions</text>`);
 }
 
-// Skill icons: each icon is a 256x256 SVG; placed on a grid, ids made unique.
+// One icon from assets/icons (256x256 SVG), placed at x,y with the given size; ids made unique.
+let iconSeq = 0;
+function skillIcon(name, x, y, size) {
+  let s = readFileSync(join(ICON_DIR, `${name}.svg`), "utf8").trim();
+  const n = iconSeq++;
+  const ids = [...s.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of ids) {
+    s = s
+      .replaceAll(`id="${id}"`, `id="i${n}-${id}"`)
+      .replaceAll(`url(#${id})`, `url(#i${n}-${id})`)
+      .replaceAll(`href="#${id}"`, `href="#i${n}-${id}"`);
+  }
+  // Replace the root tag's own width/height with ours (keep its viewBox)
+  return s.replace(/^<svg\b[^>]*>/, (tag) =>
+    tag.replace(/\s(width|height|x|y)="[^"]*"/g, "").replace(/^<svg\b/, `<svg x="${x}" y="${y}" width="${size}" height="${size}"`));
+}
+
+// Skills card: one box per category, each skill = icon + name + level bar.
 function skillsCard() {
-  const cell = 300, size = 256, px = 48 / size;
-  const icons = SKILLS.map((name, i) => {
-    let s = readFileSync(join(ICON_DIR, `${name}.svg`), "utf8").trim();
-    const ids = [...s.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
-    for (const id of ids) {
-      s = s
-        .replaceAll(`id="${id}"`, `id="s${i}-${id}"`)
-        .replaceAll(`url(#${id})`, `url(#s${i}-${id})`)
-        .replaceAll(`href="#${id}"`, `href="#s${i}-${id}"`);
-    }
-    const x = (i % SKILLS_PER_LINE) * cell, y = Math.floor(i / SKILLS_PER_LINE) * cell;
-    return s.replace(/^<svg\b/, `<svg x="${x}" y="${y}"`);
-  });
-  const cols = Math.min(SKILLS.length, SKILLS_PER_LINE), rows = Math.ceil(SKILLS.length / SKILLS_PER_LINE);
-  const vw = cols * cell - (cell - size), vh = rows * cell - (cell - size);
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${(vw * px).toFixed(2)}" height="${(vh * px).toFixed(2)}" viewBox="0 0 ${vw} ${vh}" fill="none" role="img" aria-label="Skills: ${SKILLS.join(", ")}">
-${icons.join("\n")}
-</svg>
+  const W = 1000, pad = 20, gap = 16, head = 70;
+  const boxW = (W - 2 * pad - (SKILL_COLS - 1) * gap) / SKILL_COLS;
+  const rowH = 26, boxTop = 44, boxPad = 14;
+  const palette = [T.title, T.value, T.icon, T.accent, "#e0af68"];
+  const total = SKILLS.reduce((s, [, items]) => s + items.length, 0);
+  const avg = SKILLS.flatMap(([, items]) => items.map((it) => it[1])).reduce((a, b) => a + b, 0) / total;
+
+  let y = head, body = "";
+  for (let r = 0; r < Math.ceil(SKILLS.length / SKILL_COLS); r++) {
+    const row = SKILLS.slice(r * SKILL_COLS, (r + 1) * SKILL_COLS);
+    const boxH = boxTop + Math.max(...row.map(([, items]) => items.length)) * rowH + boxPad - 6;
+    row.forEach(([title, items], c) => {
+      const color = palette[(r * SKILL_COLS + c) % palette.length];
+      const bx = pad + c * (boxW + gap);
+      body += `<g transform="translate(${bx.toFixed(1)} ${y})">
+<rect width="${boxW.toFixed(1)}" height="${boxH}" rx="8" fill="#ffffff08" stroke="${T.border}"/>
+<rect x="14" y="16" width="4" height="16" rx="2" fill="${color}"/>
+<text x="26" y="29" font-size="15" font-weight="700" fill="${color}">${esc(title)}</text>
 `;
+      items.forEach(([name, level, icon], k) => {
+        const iy = boxTop + k * rowH;
+        const barX = boxW - 104, barW = 70;
+        body += icon
+          ? skillIcon(icon, 14, iy, 18)
+          : `<rect x="14" y="${iy}" width="18" height="18" rx="4" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-opacity="0.5"/>
+<text x="23" y="${iy + 13}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">${esc(name[0])}</text>`;
+        body += `
+<text x="40" y="${iy + 13.5}" font-size="13" fill="${T.text}">${esc(name)}</text>
+<rect x="${barX.toFixed(1)}" y="${iy + 6}" width="${barW}" height="6" rx="3" fill="${T.border}"/>
+<rect x="${barX.toFixed(1)}" y="${iy + 6}" width="${((barW * level) / 10).toFixed(1)}" height="6" rx="3" fill="${color}"/>
+<text x="${(boxW - 14).toFixed(1)}" y="${iy + 13.5}" text-anchor="end" font-size="11" font-weight="600" fill="${T.value}">${level}</text>
+`;
+      });
+      body += `</g>\n`;
+    });
+    y += boxH + gap;
+  }
+  const H = y - gap + pad;
+  return card(W, H, `Skills: ${total} skills in ${SKILLS.length} categories`,
+    `<text x="${pad + 4}" y="42" font-size="18" font-weight="600" fill="${T.text}"><tspan fill="${T.title}" font-weight="800">${total}</tspan> skills across <tspan fill="${T.title}" font-weight="800">${SKILLS.length}</tspan> categories</text>
+<text x="${W - pad - 4}" y="42" text-anchor="end" font-size="14" fill="${T.text}">average level <tspan fill="${T.value}" font-weight="800">${avg.toFixed(1)}</tspan> / 10</text>
+${body}`);
 }
 
 // ------------------------------------------------------------------- main --
