@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" role="img" aria-label="GitHub Contribution Streak">
+<title>GitHub Contribution Streak</title>
+<rect x="0.5" y="0.5" width="799" height="199" rx="6" fill="#1a1b27" stroke="#2f334d"/>
+<line x1="266.6666666666667" y1="28" x2="266.6666666666667" y2="172" stroke="#2f334d"/>
+<line x1="533.3333333333334" y1="28" x2="533.3333333333334" y2="172" stroke="#2f334d"/>
+
+<text x="133.33333333333334" y="88" text-anchor="middle" font-size="32" font-weight="700" fill="#38bdae">851</text>
+<text x="133.33333333333334" y="122" text-anchor="middle" font-size="14" font-weight="600" fill="#70a5fd">Total Contributions</text>
+<text x="133.33333333333334" y="146" text-anchor="middle" font-size="12" fill="#a9b1d6">Mar 3, 2023 - Present</text>
+
+<circle cx="400" cy="82" r="42" fill="none" stroke="#F85D7F" stroke-width="5"/>
+<path d="M400 26 c-7 7 -10 12 -6 19 c-4 -2 -6 -5 -6 -9 c-6 8 -2 18 12 18 c14 0 18 -10 12 -18 c0 4 -2 7 -6 9 c4 -7 1 -12 -6 -19z" fill="#F85D7F" stroke="#1a1b27" stroke-width="3"/>
+<text x="400" y="93" text-anchor="middle" font-size="30" font-weight="700" fill="#38bdae">1</text>
+<text x="400" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#F85D7F">Current Streak</text>
+<text x="400" y="172" text-anchor="middle" font-size="12" fill="#a9b1d6">Dec 25 - Dec 25</text>
+
+<text x="666.6666666666667" y="88" text-anchor="middle" font-size="32" font-weight="700" fill="#38bdae">5</text>
+<text x="666.6666666666667" y="122" text-anchor="middle" font-size="14" font-weight="600" fill="#70a5fd">Longest Streak</text>
+<text x="666.6666666666667" y="146" text-anchor="middle" font-size="12" fill="#a9b1d6">Nov 19 - Nov 23</text>
+</svg>
